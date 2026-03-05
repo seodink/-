@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>석훈이 60번째 생일 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm-brown: #5c3d2e;
+    --gold: #c9943a;
+    --soft-red: #c0392b;
+    --sage: #7a9e7e;
+    --ink: #2c1810;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    background-image: 
+      radial-gradient(ellipse at 20% 10%, rgba(201,148,58,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(192,57,43,0.06) 0%, transparent 50%);
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 50px 0 30px;
+    opacity: 0;
+    animation: fadeDown 0.8s ease forwards;
+  }
+
+  .header .subtitle {
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    color: var(--warm-brown);
+    line-height: 1.3;
+  }
+
+  .header h1 span {
+    color: var(--soft-red);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 30px 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider-icon { font-size: 20px; }
+
+  /* Intro paragraph */
+  .intro {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    line-height: 2;
+    color: var(--warm-brown);
+    text-align: center;
+    padding: 0 10px 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  /* Friend cards grid */
+  .friends-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 40px 0;
+  }
+
+  .friend-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    box-shadow: 0 2px 20px rgba(92,61,46,0.07);
+    border-left: 4px solid var(--gold);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .friend-card:hover {
+    box-shadow: 0 6px 30px rgba(92,61,46,0.14);
+    transform: translateX(4px);
+  }
+
+  .friend-card:nth-child(1) { animation: slideIn 0.6s ease 0.50s forwards; border-left-color: #e67e22; }
+  .friend-card:nth-child(2) { animation: slideIn 0.6s ease 0.62s forwards; border-left-color: #8e44ad; }
+  .friend-card:nth-child(3) { animation: slideIn 0.6s ease 0.74s forwards; border-left-color: #c9943a; }
+  .friend-card:nth-child(4) { animation: slideIn 0.6s ease 0.86s forwards; border-left-color: var(--soft-red); }
+  .friend-card:nth-child(5) { animation: slideIn 0.6s ease 0.98s forwards; border-left-color: var(--sage); }
+  .friend-card:nth-child(6) { animation: slideIn 0.6s ease 1.10s forwards; border-left-color: #2980b9; }
+
+  .friend-emoji {
+    font-size: 36px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .friend-content {}
+
+  .friend-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--warm-brown);
+    margin-bottom: 6px;
+  }
+
+  .friend-name .role-badge {
+    display: inline-block;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    background: var(--cream);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 2px 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+    letter-spacing: 1px;
+  }
+
+  .friend-desc {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #5a4a3a;
+  }
+
+  .friend-tag {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Highlight box — Hyuna */
+  .hyuna-box {
+    background: linear-gradient(135deg, #fff9f0, #fff3e8);
+    border: 2px dashed #e8a14e;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin: 10px 0 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.25s forwards;
+  }
+
+  .hyuna-box .label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .hyuna-box p {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--warm-brown);
+  }
+
+  .hyuna-box .punchline {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--soft-red);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* Closing */
+  .closing {
+    text-align: center;
+    margin-top: 50px;
+    padding: 40px 20px;
+    background: var(--warm-brown);
+    border-radius: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.4s forwards;
+  }
+
+  .closing .big-emoji {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .closing p {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    line-height: 2;
+    color: var(--cream);
+  }
+
+  .closing .sign {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Floating 60 decoration */
+  .deco-sixty {
+    text-align: center;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(201,148,58,0.07);
+    line-height: 1;
+    margin: -20px 0 -20px;
+    user-select: none;
+    letter-spacing: -4px;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <p class="subtitle">A Gathering of Old Friends</p>
+    <h1>석훈이의 <span>60번째 봄</span>을<br>우리가 함께 맞이했다</h1>
+  </div>
+
+  <div class="deco-sixty">60</div>
+
+  <div class="divider"><span class="divider-icon">🍷</span></div>
+
+  <p class="intro">
+    누군가의 생일을 축하한다는 건<br>
+    사실 그 사람 덕분에 내가 더 좋은 사람이 됐다는<br>
+    조용한 고백이기도 하다.
+  </p>
+
+  <div class="friends-grid">
+
+    <div class="friend-card">
+      <div class="friend-emoji">🏠</div>
+      <div class="friend-content">
+        <div class="friend-name">인환 <span class="role-badge">장소 & 협찬</span></div>
+        <p class="friend-desc">
+          장소와 협찬을 선뜻 내준 인환이.<br>
+          "어디서 할까?" 고민이 끝나는 순간, 인환이 있었다.<br>
+          친구들의 파티는 결국 그의 공간에서 완성됐다.
+        </p>
+        <span class="friend-tag">🎖 오늘의 MVP · 무한협찬왕</span>
+      </div>
+    </div>
+
+    <div class="friend-card">
+      <div class="friend-emoji">👑</div>
+      <div class="friend-content">
+        <div class="friend-name">정기 <span class="role-badge">모임 회장</span></div>
+        <p class="friend-desc">
+          우리 모임의 회장, 정기.<br>
+          와인까지 협찬해줬으니 이쯤 되면 회장이 아니라 <em>후원자</em>다.<br>
+          리더는 말로 이끄는 게 아니라 먼저 내어주는 사람이라는 걸,<br>
+          정기가 매번 몸소 증명한다.
+        </p>
+        <span class="friend-tag">🎖 회장의 품격 · 와인까지 쏜 사나이</span>
+      </div>
+    </div>
+
+    <div class="friend-card">
+      <div class="friend-emoji">🍷</div>
+      <div class="friend-content">
+        <div class="friend-name">중현 <span class="role-badge">와인 파트너</span></div>
+        <p class="friend-desc">
+          정기 회장의 와인 옆에 중현이의 마음도 함께 담겼다.<br>
+          말 없이 건넨 와인 한 병이 그날 저녁의 분위기를 완성했다.<br>
+          말하지 않아도 전해지는 그 마음, 꽤 묵직했다.
+        </p>
+        <span class="friend-tag">🎖 센스 있게, 품격 있게</span>
+      </div>
+    </div>
+
+    <div class="friend-card">
+      <div class="friend-emoji">🎂</div>
+      <div class="friend-content">
+        <div class="friend-name">석훈 <span class="role-badge">오늘의 주인공</span></div>
+        <p class="friend-desc">
+          60번째 생일을 이 친구들과 함께라니, 석훈이 너도 사실 알고 있지 않니?<br>
+          네가 좋은 사람이라서, 이 좋은 사람들이 곁에 있다는 거.
+        </p>
+        <span class="friend-tag">🎖 60년을 참 잘 살아온 사람</span>
+      </div>
+    </div>
+
+    <div class="friend-card">
+      <div class="friend-emoji">🍞</div>
+      <div class="friend-content">
+        <div class="friend-name">창환 <span class="role-badge">대전 특사</span></div>
+        <p class="friend-desc">
+          대전에서 모임까지 달려온 것도 모자라, 성심당 빵까지 챙겨왔다.<br>
+          그 빵 한 봉지에 "나 여기 있어" 라는 말이 그대로 담겨 있었다.<br>
+          멀리서 와줬다는 것 자체가 이미 선물.
+        </p>
+        <span class="friend-tag">🎖 정성 배달부 · KTX 급파</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Hyuna special section -->
+  <div class="hyuna-box">
+    <p class="label">✨ 오늘의 숨은 하이라이트</p>
+    <p>
+      늘 만날 때마다 반갑던 현아, 근데 이번엔 달랐다.<br>
+      <em>현아의 재발견</em> — 알고 보니 이 사람, 유머 감각이 남자 오석훈급이다.
+    </p>
+    <span class="punchline">"현아야, 너 그동안 숨기고 있었던 거야? 🤣"</span>
+  </div>
+
+  <!-- Closing -->
+  <div class="closing">
+    <span class="big-emoji">🥂</span>
+    <p>
+      나는 아무것도 준비 못 했다고 미안해했지만,<br>
+      사실 네가 가져온 건 있었다 —<br>
+      <strong>그 자리를 더 따뜻하게 만드는 존재.</strong><br><br>
+      각자의 자리에서 최선을 다하는 친구들을 보며<br>
+      또 배우고, 또 뿌듯하고,<br>
+      또 고맙다.<br><br>
+      우리, 다음엔 70번째도 이렇게 모이자.
+    </p>
+    <span class="sign">For the friends who make life richer 🍷</span>
+  </div>
+
+</div>
+</body>
+</html>
